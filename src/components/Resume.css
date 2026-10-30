@@ -1,7 +1,9 @@
 .resume-content {
-    width: 1000px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
     iframe {
-    background-color: transparent; /* Or set to #ffffff for pure white */
-    border: none;
-}
+        background-color: transparent; /* Or set to #ffffff for pure white */
+        border: none;
+    }
 }

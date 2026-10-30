@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { PageLayout, Stack } from '@primer/react';
 import './Resume.css';
 import { Document, Page, pdfjs } from 'react-pdf';
@@ -26,15 +27,32 @@ function handleDownload(event: React.MouseEvent<HTMLButtonElement>) {
 
 function Resume() {
   document.title = 'Resume';
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [pageWidth, setPageWidth] = useState(1000);
+
+  // Fit the PDF inside PageLayout's padded content area, up to 1000px
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const observer = new ResizeObserver(([entry]) => {
+      setPageWidth(Math.min(1000, entry.contentRect.width));
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <PageLayout className="home-page">
       {NavBar()}
       <PageLayout.Content>
-        <Stack className="resume-content" >
-          <Button onClick={handleDownload}><ArrowDownIcon size={18}/> Download</Button>
-          <Document file={resume}>
-            <Page pageNumber={1} width={1000} />
-          </Document>        </Stack>
+        <div ref={containerRef}>
+          <Stack className="resume-content" align="start">
+            <Button onClick={handleDownload}><ArrowDownIcon size={18}/> Download</Button>
+            <Document file={resume}>
+              <Page pageNumber={1} width={pageWidth} />
+            </Document>
+          </Stack>
+        </div>
       </PageLayout.Content>
       {Footer()}
     </PageLayout>
