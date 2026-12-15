@@ -1,20 +1,27 @@
-import { PageLayout} from "@primer/react";
+import { PageLayout, Text} from "@primer/react";
 import Footer from "./Footer";
 import NavBar from "./NavBar";
-import { Card, Stack} from '@primer/react-brand'
-import trafficStops from '../assets/trafficstops.jpg';
+import { Card, Stack, Heading} from '@primer/react-brand'
 import './Projects.css';
 
 function Projects() {
-  document.title = 'Projects';
+  document.title = 'projects';
   return (
-    <PageLayout className="home-page">
-      {NavBar()}
+    <PageLayout>
+      <PageLayout.Header>
+        {NavBar()}
+        <Heading as="h1" aria-label="Title" className="title">
+          projects
+        </Heading>
+      </PageLayout.Header>
       <PageLayout.Content>
         <Stack direction="horizontal">
             <Card className="project-card" href="https://colab.research.google.com/drive/101U_q7ewOawi7SiBD5TbvUjDCfiJVNc1?usp=sharing" variant="minimal" ctaVariant="none">
-             <Card.Image src={trafficStops} alt="Bias in Boston Traffic Stops"/>
-             <Card.Heading>Bias in Boston Traffic Stops</Card.Heading>
+              <Card.Heading>bias in boston traffic stops, 2022</Card.Heading>
+              <Card.Description>
+                <Text size="medium">Analyzing racial bias within Boston Police Department traffic stops.</Text><br/>
+                <i><Text size="small">Python, Pandas, SkLearn RandomForestClassifier, Matplotlib, Seaborn, Plotly.</Text></i>
+              </Card.Description>
             </Card>
           </Stack>
       </PageLayout.Content>

@@ -1,6 +1,11 @@
 .project-card {
-        div{
+    padding: 24px;
+    div {
         border-radius: 0px !important;
-}
+    }
     border-radius: 0px !important;
+
+    &:hover {
+        background-color: color-mix(in srgb, var(--bgColor-default) 60%, transparent);
+    }
 }

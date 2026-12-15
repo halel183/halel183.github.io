@@ -1,0 +1,13 @@
+html,
+body {
+  background-color: var(--bgColor-attention-muted);
+}
+
+.title {
+  display: flex;
+  justify-content: center;
+
+  h2 {
+    font: var(--text-display-shorthand) !important;
+  }
+}

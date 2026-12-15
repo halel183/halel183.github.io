@@ -1,12 +1,9 @@
-.home-page {
+.nav-bar {
   background-color: var(--bgColor-attention-muted);
-  min-height: 100vh;
-}
-
-
-.home-title {
-  font-family: var(--fontStack-monospace);
-  font-size: var(--text-body-shorthand-large);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding-bottom: 3px;
 }
 
 .river-image {
