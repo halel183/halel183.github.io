@@ -1,4 +1,5 @@
 .project-card {
+    height: 210px;
     padding: 24px;
     div {
         border-radius: 0px !important;

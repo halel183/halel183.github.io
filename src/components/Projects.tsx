@@ -23,6 +23,13 @@ function Projects() {
                 <i><Text size="small">Python, Pandas, SkLearn RandomForestClassifier, Matplotlib, Seaborn, Plotly.</Text></i>
               </Card.Description>
             </Card>
+            <Card className="project-card" href="https://www.mesi-catering.com" variant="minimal" ctaVariant="none">
+              <Card.Heading>mesi catering website, 2026</Card.Heading>
+              <Card.Description>
+                <Text size="medium">Designed website for my aunt's catering business.</Text><br/><br/>
+                <i><Text size="small">Cloudflare Security/Host, Vite Build, React, Typescript.</Text></i>
+              </Card.Description>
+            </Card>
           </Stack>
       </PageLayout.Content>
       {Footer()}
